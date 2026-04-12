@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: taskflow-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: taskflow.rules
+      rules:
+        - alert: HighCPUUsage
+          expr: rate(container_cpu_usage_seconds_total[1m]) > 0.005
+          for: 15s
+          labels:
+            severity: warning
+          annotations:
+            summary: "High CPU usage detected"
+            description: "CPU usage is above normal threshold"
