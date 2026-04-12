@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: taskflow-frontend
-          image: taskflow-frontend:v1
+          image: ghcr.io/onyiglobal2025/taskflow-frontend:sha-e32eee4
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
