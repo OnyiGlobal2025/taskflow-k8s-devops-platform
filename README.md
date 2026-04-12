@@ -1,5 +1,16 @@
 #  TaskFlow on Kubernetes: TLS, Monitoring, Alerting & CI/CD
 
+![Kubernetes](https://img.shields.io/badge/Kubernetes-Enabled-blue?logo=kubernetes)
+![Docker](https://img.shields.io/badge/Docker-Containerized-blue?logo=docker)
+![NGINX](https://img.shields.io/badge/NGINX-Ingress-green?logo=nginx)
+![TLS](https://img.shields.io/badge/TLS-HTTPS-success?logo=letsencrypt)
+![Prometheus](https://img.shields.io/badge/Monitoring-Prometheus-orange?logo=prometheus)
+![Grafana](https://img.shields.io/badge/Visualization-Grafana-orange?logo=grafana)
+![CI](https://img.shields.io/badge/CI-GitHub%20Actions-black?logo=githubactions)
+![Registry](https://img.shields.io/badge/Registry-GHCR-purple?logo=github)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-blue?logo=postgresql)
+![Status](https://img.shields.io/badge/Status-Production--Style-brightgreen)
+
 A production-style DevOps upgrade of a full-stack Task Management application deployed on Kubernetes (KIND), enhanced with TLS, observability, alerting, health checks, and a CI pipeline using GitHub Actions.
 
 ---
@@ -19,9 +30,14 @@ Starting from a basic Kubernetes deployment, this upgrade introduces:
 
 ---
 
+## Live Project Preview
+![App UI](/docs/screenshots/taskflow-app.png)
+
 ##  Architecture Summary
 
+```
 User → NGINX Ingress (TLS) → Frontend Service → Backend Service → PostgreSQL
+```
 
 - **Frontend**: React (served via NGINX)
 - **Backend**: Node.js / Express API
@@ -40,7 +56,7 @@ User → NGINX Ingress (TLS) → Frontend Service → Backend Service → Postgr
 
 ---
 
-## ⚙️ Tech Stack
+##  Tech Stack
 
 - Kubernetes (KIND)
 - Docker
@@ -71,7 +87,6 @@ https://taskflow.local:8443
 
 
 
-
 ### 4. Health Checks
 - **Readiness probes** added to control when traffic should be sent to pods
 - **Liveness probes** added to detect unhealthy containers and restart them automatically
@@ -87,11 +102,14 @@ Example:
 - Prometheus deployed using Helm
 - Grafana dashboards configured
 - Metrics collected from application pods
+![Grafana Dashboard](/docs/screenshots/grafana-dashboard.png)
 
 ### 6. Alerting (Prometheus)
 - Custom alert rule:
 - `HighCPUUsage`
 - Alert successfully triggered and verified in Prometheus
+![CPU Firing](/docs/screenshots/cpu-firing.png)
+
 
 ### 7. CI Pipeline (GitHub Actions)
 - Automated workflow on push to `main`
@@ -100,12 +118,22 @@ Example:
 - Application validation
 - Docker image build
 - Image publishing to GHCR
+![CI Workflow](/docs/screenshots/ci-workflow.png)
+
 
 ### 8. Container Image Registry (GHCR)
 - Images pushed to:
-ghcr.io/onyiglobal2025/taskflow-frontend
-ghcr.io/onyiglobal2025/taskflow-backend
 
+```
+ghcr.io/onyiglobal2025/taskflow-frontend
+```
+
+```
+ghcr.io/onyiglobal2025/taskflow-backend
+```
+
+![Frontend Package Page](/docs/screenshots/frontend-package-page.png)
+![Backend Package Page](/docs/screenshots/backend-package-page.png)
 
 ### 8. Controlled Deployment Workflow (CD - Local)
 - Images pulled from GHCR
@@ -114,7 +142,7 @@ ghcr.io/onyiglobal2025/taskflow-backend
 
 ---
 
-## 🔄 CI/CD Workflow
+##  CI/CD Workflow
 
 ### CI (Automated)
 - GitHub Actions builds and publishes images to GHCR
@@ -132,13 +160,19 @@ ghcr.io/onyiglobal2025/taskflow-backend
 ### 1. Start KIND Cluster
 
 
+```
 kind create cluster --name taskflow-cluster
+```
 
 ## 2. Apply Kubernetes Resources
+```
 kubectl apply -f k8s/
+```
 
 ## 3. Run Ingress Port Forward
+```
 kubectl port-forward -n ingress-nginx service/ingress-nginx-controller 8443:443
+```
 
 ## 4. Access the App
 https://taskflow.local:8443
@@ -146,18 +180,14 @@ https://taskflow.local:8443
 
 ## Monitoring Access
 ## Grafana
+```
 kubectl port-forward -n monitoring svc/monitoring-grafana 3000:80
+```
 
 Then open:
 
 http://localhost:3000
-📸 Screenshots (Add these)
-Kubernetes pods running
-Grafana dashboard
-Prometheus alerts (HighCPUUsage firing)
-GitHub Actions successful workflow
-GHCR images
-App UI (working with Add/Delete)
+
 
 ## Challenges & Solutions
 
@@ -205,8 +235,10 @@ Fixed by using:
 
 This project will automate deployment fully using GitOps principles.
 
-👩## Author
+## Author
 
 Onyedika Okoro
+
 Cloud & DevOps Engineer
+
 Open to remote DevOps / Cloud roles
