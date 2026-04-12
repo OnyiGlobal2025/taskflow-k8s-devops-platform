@@ -35,7 +35,7 @@ User → NGINX Ingress (TLS) → Frontend Service → Backend Service → Postgr
 
 ## 🖼️ Architecture Diagram
 
-![Project 2 Architecture](./docs/screenshots/project2-architecture.png)
+![Project 2 Architecture](/docs/screenshots/project 2-architecture.png)
 
 
 ---
