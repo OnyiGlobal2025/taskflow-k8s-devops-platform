@@ -102,12 +102,16 @@ Example:
 - Prometheus deployed using Helm
 - Grafana dashboards configured
 - Metrics collected from application pods
+
+## Grafana Dashboard
 ![Grafana Dashboard](/docs/screenshots/grafana-dashboard.png)
 
 ### 6. Alerting (Prometheus)
 - Custom alert rule:
 - `HighCPUUsage`
 - Alert successfully triggered and verified in Prometheus
+
+## Prometheus (CPU Firing)
 ![CPU Firing](/docs/screenshots/cpu-firing.png)
 
 
@@ -118,6 +122,8 @@ Example:
 - Application validation
 - Docker image build
 - Image publishing to GHCR
+
+## CI Workflow
 ![CI Workflow](/docs/screenshots/ci-workflow.png)
 
 
@@ -131,8 +137,10 @@ ghcr.io/onyiglobal2025/taskflow-frontend
 ```
 ghcr.io/onyiglobal2025/taskflow-backend
 ```
-
+## Frontend Package page
 ![Frontend Package Page](/docs/screenshots/frontend-package-page.png)
+
+## Backend Package Page
 ![Backend Package Page](/docs/screenshots/backend-package-page.png)
 
 ### 8. Controlled Deployment Workflow (CD - Local)
