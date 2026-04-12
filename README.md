@@ -137,8 +137,10 @@ ghcr.io/onyiglobal2025/taskflow-frontend
 ```
 ghcr.io/onyiglobal2025/taskflow-backend
 ```
+
 ## Frontend Package page
 ![Frontend Package Page](/docs/screenshots/frontend-package-page.png)
+
 
 ## Backend Package Page
 ![Backend Package Page](/docs/screenshots/backend-package-page.png)
@@ -189,7 +191,7 @@ https://taskflow.local:8443
 ## Monitoring Access
 ## Grafana
 ```
-kubectl port-forward -n monitoring svc/monitoring-grafana 3000:80
+kubectl port-forward -n monitoring svc/monitoring-grafana 3001:80
 ```
 
 Then open:
